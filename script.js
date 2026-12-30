@@ -89,3 +89,11 @@ const reveal = new IntersectionObserver(entries => {
   }
 });
 document.querySelectorAll('#therapist figure, #reviews blockquote:first-child').forEach(el => reveal.observe(el));
+
+// A fully clipped image may otherwise stay outside the browser's lazy-load threshold.
+const prepareFrames = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  frames.forEach(frame => frame.querySelector('img').loading = 'eager');
+  prepareFrames.disconnect();
+}, {rootMargin:'600px'});
+prepareFrames.observe(steps);
